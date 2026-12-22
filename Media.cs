@@ -34,20 +34,20 @@ class Movie:Com {
  const string suffix="-0000-0010-8000-00aa00389b71";
  P TypeOf(bool video,bool output){
  P t;Check(MFCreateMediaType(out t));Hold(t);
- Id(t,"48eba18e-f8c9-4687-bf11-0a74c9f96a8f",(video?"73646976":"73647561")+suffix);
- Id(t,"f7e34c9a-42e8-4714-b74b-cb29d72c35e5",(video?(output?"34363248":"00000016"):(output?"00001610":"00000001"))+suffix);
+ Id(t,"48eba18ef8c94687bf110a74c9f96a8f",(video?"73646976":"73647561")+suffix);
+ Id(t,"f7e34c9a42e84714b74bcb29d72c35e5",(video?(output?"34363248":"00000016"):(output?"00001610":"00000001"))+suffix);
  if(video){
- if(output)Set(t,"20332624-fb0d-4d9e-bd0d-cbf6786c102e",(int)Math.Min(40000000,Math.Max(2000000,w*(double)h*fps*.14)));
- Set(t,"e2724bb8-e676-4806-b4b2-a8d6efb44ccd",2);
- Pair(t,"1652c33d-d6b2-4012-b834-72030849a37d",w,h);
- Pair(t,"c459a2e8-3d2c-4e44-b132-fee5156c7bb0",fps,1);
- Pair(t,"c6376a1e-8d0a-4027-be45-6d9a0ad39bb6",1,1);
+ if(output)Set(t,"20332624fb0d4d9ebd0dcbf6786c102e",(int)Math.Min(40000000,Math.Max(2000000,w*(double)h*fps*.14)));
+ Set(t,"e2724bb8e6764806b4b2a8d6efb44ccd",2);
+ Pair(t,"1652c33dd6b24012b83472030849a37d",w,h);
+ Pair(t,"c459a2e83d2c4e44b132fee5156c7bb0",fps,1);
+ Pair(t,"c6376a1e8d0a4027be456d9a0ad39bb6",1,1);
  }else{
- Set(t,"37e48bf5-645e-4c5b-89de-ada9e29b696a",2);
- Set(t,"5faeeae7-0290-4c31-9e8a-c534f68d9dba",48000);
- Set(t,"f2deb57f-40fa-4764-aa33-ed4f2d1ff669",16);
- Set(t,"1aab75c8-cfef-451c-ab95-ac034b8e1731",output?16000:192000);
- if(!output)Set(t,"322de230-9eeb-43bd-ab7a-ff412251541d",4);
+ Set(t,"37e48bf5645e4c5b89deada9e29b696a",2);
+ Set(t,"5faeeae702904c319e8ac534f68d9dba",48000);
+ Set(t,"f2deb57f40fa4764aa33ed4f2d1ff669",16);
+ Set(t,"1aab75c8cfef451cab95ac034b8e1731",output?16000:192000);
+ if(!output)Set(t,"322de2309eeb43bdab7aff412251541d",4);
  }
  return t;
  }
@@ -55,7 +55,7 @@ class Movie:Com {
  public void Open(string path,int width,int height,int rate,bool sound,bool hw){
  w=width;h=height;fps=rate;Check(MFStartup(0x20070,0));started=true;
  P a;Check(MFCreateAttributes(out a,2));Hold(a);
- if(hw)Set(a,"a634a91c-822b-41b9-a494-4de4643612b0",1);
+ if(hw)Set(a,"a634a91c822b41b9a4944de4643612b0",1);
  Check(MFCreateSinkWriterFromURL(path,P.Zero,a,out writer));Hold(writer);
  Add add=Fn<Add>(writer,3);Input input=Fn<Input>(writer,4);
  Check(add(writer,TypeOf(true,true),out vid));

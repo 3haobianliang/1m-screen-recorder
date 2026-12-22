@@ -13,10 +13,10 @@ class Sound:Com {
  P client,capture;int channels,rate,bits,acc;bool floating,running;
  Queue<float> q=new Queue<float>();
  public void Open(bool mic){
- Guid cls=new Guid("bcde0395-e52f-467c-8e3d-c4579291692e"),iid=new Guid("a95664d2-9614-4f35-a746-de8db63617e6");
+ Guid cls=new Guid("bcde0395e52f467c8e3dc4579291692e"),iid=new Guid("a95664d296144f35a746de8db63617e6");
  P e,dev,fmt;Check(CoCreateInstance(ref cls,P.Zero,1,ref iid,out e));Hold(e);
  Check(Fn<Default>(e,4)(e,mic?1:0,0,out dev));Hold(dev);
- iid=new Guid("1cb9ad4c-dbfa-4c32-b178-c2f568a703b2");
+ iid=new Guid("1cb9ad4cdbfa4c32b178c2f568a703b2");
  Check(Fn<Activate>(dev,3)(dev,ref iid,23,P.Zero,out client));Hold(client);
  Check(Fn<Mix>(client,8)(client,out fmt));
  try{
@@ -26,7 +26,7 @@ class Sound:Com {
  if(!floating && !(tag==1 && (bits==16||bits==32)))throw new Exception("音频格式不支持，请将设备设为 16 位 PCM");
  Check(Fn<Init>(client,3)(client,0,mic?0:0x20000,10000000,0,fmt,P.Zero));
  }finally{Marshal.FreeCoTaskMem(fmt);}
- iid=new Guid("c8adbd64-e71e-48a0-a4de-185c395cd317");
+ iid=new Guid("c8adbd64e71e48a0a4de185c395cd317");
  Check(Fn<Service>(client,14)(client,ref iid,out capture));Hold(capture);
  Check(Fn<Simple>(client,10)(client));running=true;
  }

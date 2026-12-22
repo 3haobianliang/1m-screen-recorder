@@ -1,8 +1,12 @@
 # 轻录屏
 
-Windows x64 桌面录屏工具，单文件 47 KB，录制结果保存为 H.264 编码的 MP4 视频。
+Windows x64 桌面录屏工具，单文件 29.5 KB，录制结果保存为 H.264 编码的 MP4 视频。
 
 **[下载轻录屏 · Windows x64](../../releases/latest/download/LightRecorder.exe)**
+
+## v1.0.1 更新
+
+精简图标资源和媒体组件标识符，程序从 47 KB 缩小到 29.5 KB（30,208 字节），体积减少约 37%。
 
 ## 开始录制
 
@@ -25,7 +29,7 @@ Windows x64 桌面录屏工具，单文件 47 KB，录制结果保存为 H.264 �
 
 ## 从源码编译
 
-在装有 .NET Framework 4.x 编译器的 64 位 Windows 上，从项目根目录运行 `build.cmd`，生成 `LightRecorder.exe`。程序使用 Windows 自带的媒体组件。音频采样代码需要编译器的 `/unsafe` 选项，脚本已包含该参数。
+在装有 .NET Framework 4.x 编译器的 64 位 Windows 上，在不含同名 EXE 的全新源码目录中运行 `build.cmd`，生成 `LightRecorder.exe`。程序使用 Windows 自带的媒体组件。音频采样代码需要编译器的 `/unsafe` 选项，脚本已包含该参数。
 
 | 文件 | 用途 |
 | --- | --- |
