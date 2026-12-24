@@ -7,17 +7,22 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using P=System.IntPtr;
 class Crop:Form{
- Point a;Rectangle box;bool drag;
+ Point a,tip;Rectangle box;bool drag;
+ readonly Pen outline=new Pen(Color.Black,6),highlight=new Pen(Color.Yellow,3);
+ protected override void Dispose(bool disposing){if(disposing){outline.Dispose();highlight.Dispose();}base.Dispose(disposing);}
  public Rectangle Area;
  public Crop(){
  AutoScaleMode=AutoScaleMode.None;StartPosition=FormStartPosition.Manual;FormBorderStyle=FormBorderStyle.None;Bounds=SystemInformation.VirtualScreen;
- BackColor=Color.Black;Opacity=.48;Cursor=Cursors.Cross;DoubleBuffered=true;TopMost=true;ShowInTaskbar=false;
+ BackColor=Color.Black;Opacity=.48;Cursor=Cursors.Arrow;DoubleBuffered=true;TopMost=true;ShowInTaskbar=false;
  }
+ protected override void OnShown(EventArgs e){base.OnShown(e);tip=PointToClient(Cursor.Position);Cursor.Current=Cursors.Arrow;Invalidate();}
  protected override void OnKeyDown(KeyEventArgs e){if(e.KeyCode==Keys.Escape)Close();}
- protected override void OnMouseDown(MouseEventArgs e){if(e.Button!=MouseButtons.Left){Close();return;}a=e.Location;drag=true;Capture=true;}
- protected override void OnMouseMove(MouseEventArgs e){if(!drag)return;
+ protected override void OnMouseDown(MouseEventArgs e){if(e.Button!=MouseButtons.Left){Close();return;}tip=a=e.Location;drag=true;Capture=true;Invalidate();}
+ protected override void OnMouseMove(MouseEventArgs e){
+ if(!drag){Invalidate(new Rectangle(tip.X-26,tip.Y-26,52,52));tip=e.Location;Invalidate(new Rectangle(tip.X-26,tip.Y-26,52,52));return;}
+ tip=e.Location;
  box=new Rectangle(Math.Min(a.X,e.X),Math.Min(a.Y,e.Y),Math.Abs(a.X-e.X)&~1,Math.Abs(a.Y-e.Y)&~1);Invalidate();}
- protected override void OnMouseUp(MouseEventArgs e){if(!drag)return;drag=false;
+ protected override void OnMouseUp(MouseEventArgs e){if(!drag)return;OnMouseMove(e);drag=false;
  if(box.Width>=64&&box.Height>=64){Area=RectangleToScreen(box);DialogResult=DialogResult.OK;}else Close();}
  protected override void OnPaint(PaintEventArgs e){
  if(drag){e.Graphics.FillRectangle(Brushes.LightSlateGray,box);e.Graphics.DrawRectangle(Pens.White,box);}
@@ -25,7 +30,11 @@ class Crop:Form{
  string msg=drag?box.Width+" × "+box.Height:"按住鼠标左键拖选区域     Esc 取消";
  var r=drag?box:RectangleToClient(Screen.FromPoint(Cursor.Position).Bounds);
  e.Graphics.DrawString(msg,f,Brushes.White,r.X+Math.Max(0,(r.Width-e.Graphics.MeasureString(msg,f).Width)/2),r.Y+r.Height/2-15);
- }}
+ }
+ e.Graphics.SmoothingMode=System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+ var ring=new Rectangle(tip.X-18,tip.Y-18,36,36);
+ e.Graphics.DrawEllipse(outline,ring);e.Graphics.DrawEllipse(highlight,ring);
+ }
 }
 class Recorder:Form{
  [DllImport("user32")]static extern bool SetProcessDpiAwarenessContext(P context);
@@ -40,6 +49,7 @@ class Recorder:Form{
  Panel home=new Panel(),bar=new Panel();
  Button full,region,go,pause,end;CheckBox sys,mic,pointer,hardware;Label status,info,timer,folderLabel,keys;ComboBox rate;
  string folder=Environment.GetFolderPath(Environment.SpecialFolder.MyVideos),last="";
+ static readonly string preference=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"LightRecorder.folder");
  Rectangle area;Session session;bool custom,key1,key2,choosing;Rectangle prior;float scale;
  int D(int v){return (int)Math.Round(v*scale);}
  Size S(int w,int h){return new Size(D(w),D(h));}
@@ -65,6 +75,12 @@ class Recorder:Form{
  rate.Items.AddRange(new object[]{"30 FPS","60 FPS"});rate.SelectedIndex=0;
  sys=C("系统声音",25,163,true);mic=C("麦克风",210,163,false);pointer=C("鼠标指针",25,200,true);hardware=C("允许硬件编码",210,200,true);
  if(String.IsNullOrEmpty(folder))folder=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),"Videos");
+ try{
+ if(File.Exists(preference)){
+ string saved=File.ReadAllText(preference);
+ if(Directory.Exists(saved)&&Path.IsPathRooted(saved))folder=saved;
+ }
+ }catch(IOException){}catch(UnauthorizedAccessException){}
  L(home,"保存位置",22,235,252,19,12).ForeColor=muted;
  folderLabel=L(home,folder,22,254,252,25,13);folderLabel.ForeColor=navy;
  B(home,"更改位置",282,246,98,34,Change);
@@ -87,7 +103,12 @@ class Recorder:Form{
  PaintButton(full,custom?pale:navy);PaintButton(region,custom?navy:pale);
  info.Text=area.Width+" × "+area.Height+(custom?"   已选区域":"   主显示器");}
  void SelectArea(){choosing=true;Hide();try{using(var d=new Crop()){if(d.ShowDialog()==DialogResult.OK){custom=true;area=d.Area;UpdateArea();}}}finally{Show();choosing=false;}}
- void Change(){choosing=true;try{using(var d=new FolderBrowserDialog{SelectedPath=folder,Description="选择视频保存位置"})if(d.ShowDialog(this)==DialogResult.OK){folderLabel.Text=folder=d.SelectedPath;last="";status.Text="准备就绪";}}finally{choosing=false;}}
+ void Change(){choosing=true;try{using(var d=new FolderBrowserDialog{SelectedPath=folder,Description="选择视频保存位置"})if(d.ShowDialog(this)==DialogResult.OK)UseFolder(d.SelectedPath);}finally{choosing=false;}}
+ void UseFolder(string path){
+ folderLabel.Text=folder=path;last="";
+ try{File.WriteAllText(preference,path);status.Text="准备就绪";}
+ catch(Exception){status.Text="仅本次生效，无法保存设置";}
+ }
  void OpenFolder(){try{Directory.CreateDirectory(folder);if(File.Exists(last))Process.Start("explorer.exe","/select,\""+last+"\"");else Process.Start("explorer.exe","\""+folder+"\"");}catch(Exception ex){Error(ex);}}
  void Error(Exception ex){choosing=true;MessageBox.Show(this,ex.Message,"轻录屏",MessageBoxButtons.OK,MessageBoxIcon.Warning);choosing=false;}
  void Start(){

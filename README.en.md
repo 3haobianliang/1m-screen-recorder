@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · English
 
-**A 29.5 KB screen recorder for Windows.** Record your primary display or drag to select a region. Capture system audio, microphone narration, or both in a single MP4. No installation or separate FFmpeg download required.
+**A 31 KB screen recorder for Windows.** Record your primary display or drag to select a region. Capture system audio, microphone narration, or both in a single MP4. No installation or separate FFmpeg download required.
 
 **[Download for Windows x64 (LightRecorder.exe)](https://github.com/3haobianliang/1m-screen-recorder/releases/latest/download/LightRecorder.exe)** · [All releases](https://github.com/3haobianliang/1m-screen-recorder/releases)
 
@@ -14,9 +14,9 @@
 
 The app interface is in Simplified Chinese. Use the labels below to find each control.
 
-1. **Choose the area.** Run `LightRecorder.exe`. Click **主屏全屏** for the primary display or **拖选区域** to drag a rectangle. Press Esc to cancel selection. Choose 30 FPS (default) or 60 FPS. Actual frame rate depends on your hardware and capture size.
+1. **Choose the area.** Run `LightRecorder.exe`. Click **主屏全屏** for the primary display or **拖选区域** to drag a rectangle. A yellow ring highlights the pointer during selection only. Press Esc to cancel selection. Choose 30 FPS (default) or 60 FPS. Actual frame rate depends on your hardware and capture size.
 2. **Choose what to include.** System audio (**系统声音**) and the pointer (**鼠标指针**) are on by default. Enable **麦克风** for narration. Turn off both audio sources for silent video.
-3. **Check the destination.** The default is your Windows Videos folder. Click **更改位置** to choose another folder. The screenshot uses `D:\Videos` as an example.
+3. **Check the destination.** The default is your Windows Videos folder. Click **更改位置** to choose another folder. The app remembers your choice on this PC. If the folder is unavailable at startup, the app uses the default location. The screenshot uses `D:\Videos` as an example.
 4. **Record.** Click **开始录制**. Use the floating controls to pause (**暂停**), resume (**继续**) or stop (**停止**). Wait for **已保存** (saved), then click **打开目录** to locate your video.
 
 <p align="center">
@@ -32,9 +32,9 @@ If another app uses a shortcut, use the buttons instead. Close private windows a
 
 ## FAQ
 
-**How does it fit in 29.5 KB?**
+**How does it fit in 31 KB?**
 
-The app uses Windows media components. A smaller icon and shorter media identifiers reduced the executable from 47 KB to 30,208 bytes in v1.0.1. Recording size varies with content, frame rate and duration. MP4 files contain H.264 video and optional AAC audio.
+The app uses Windows media components. The v1.0.2 executable is 31,744 bytes. Recording size varies with content, frame rate and duration. MP4 files contain H.264 video and optional AAC audio.
 
 **Recording fails to start**
 
