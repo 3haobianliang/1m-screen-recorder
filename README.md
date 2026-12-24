@@ -38,3 +38,13 @@ Windows x64 桌面录屏工具，单文件 29.5 KB，录制结果保存为 H.264
 | Sound.cs | 音频采集 |
 | Media.cs | 媒体编码与写入 |
 | rec.ico | 应用图标 |
+
+## 🥤 支持作者
+
+如果轻录屏帮到了你，欢迎给项目点个 ⭐ Star，或者请我喝个可乐！
+
+<p align="center">
+  <img src="assets/wechat-tip.png" width="260" alt="微信打赏二维码">
+</p>
+
+轻录屏免费使用，打赏完全自愿。谢谢你的支持！
